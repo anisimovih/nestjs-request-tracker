@@ -1,0 +1,54 @@
+// nestjs-request-tracker models for PrismaRequestStore.
+//
+// Copy this file into your Prisma schema folder (or paste it into schema.prisma), then:
+//   1. Point `userId` at your user model if you want a relation (optional).
+//   2. Add one implicit many-to-many field per tracked relation, on both sides, e.g.
+//        IncomingRequest:  orders Order[]
+//        Order:            requests IncomingRequest[]
+//      and map it in PrismaRequestStore: relations: { orders: { field: 'orders', model: 'order' } }
+//
+// `Json` columns require PostgreSQL, MySQL, CockroachDB, MongoDB, or SQLite with Prisma 6.2+.
+
+model IncomingRequest {
+  id           Int      @id @default(autoincrement())
+  method       String
+  url          String
+  handler      String
+  requestBody  Json?
+  query        Json?
+  params       Json?
+  responseBody Json?
+  statusCode   Int
+  reason       String?
+  userId       Int?
+  startedAt    DateTime
+  durationMs   Int
+  metadata     Json?
+  createdAt    DateTime @default(now())
+
+  outgoingRequests OutgoingRequest[]
+
+  @@index([createdAt])
+  @@index([statusCode])
+}
+
+model OutgoingRequest {
+  id           Int      @id @default(autoincrement())
+  target       String
+  method       String
+  url          String
+  requestBody  Json?
+  responseBody Json?
+  statusCode   Int?
+  reason       String?
+  userId       Int?
+  startedAt    DateTime
+  durationMs   Int
+  createdAt    DateTime @default(now())
+
+  incomingRequest   IncomingRequest? @relation(fields: [incomingRequestId], references: [id], onDelete: SetNull)
+  incomingRequestId Int?
+
+  @@index([incomingRequestId])
+  @@index([target, createdAt])
+}

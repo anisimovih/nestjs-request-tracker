@@ -1,0 +1,31 @@
+# Sample calls for the VS Code "REST Client" extension or JetBrains HTTP client.
+# Run them, then open http://localhost:3000/admin to browse what was recorded.
+@base = http://localhost:3000
+
+### Successful order: links Order + Customer, records the outgoing payment call (cardToken redacted)
+POST {{base}}/orders
+Content-Type: application/json
+x-user-id: 42
+
+{ "customerId": 1, "total": 250, "password": "redacted-in-storage" }
+
+### Declined payment (total > 1000): 502 incoming, 402 outgoing, customer linked via fallback
+POST {{base}}/orders
+Content-Type: application/json
+x-user-id: 42
+
+{ "customerId": 2, "total": 5000 }
+
+### Missing order: 404, unknown ID is dropped from relations instead of failing the insert
+GET {{base}}/orders/999
+x-user-id: 7
+
+### Cancel order 1: links the order, records the refund call
+POST {{base}}/orders/1/cancel
+x-user-id: 42
+
+### Class-level tracking: links every customer in the response
+GET {{base}}/customers
+
+### Opted out with @SkipRequestTracking(): not recorded
+GET {{base}}/customers/ping/health

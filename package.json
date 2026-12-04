@@ -1,0 +1,111 @@
+{
+  "name": "nestjs-request-tracker",
+  "version": "0.1.0",
+  "description": "Persist incoming NestJS requests and the outgoing HTTP calls they trigger, with pluggable storage (Prisma adapter included).",
+  "license": "MIT",
+  "type": "commonjs",
+  "author": "anisimovih",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anisimovih/nestjs-request-tracker.git"
+  },
+  "keywords": [
+    "nestjs",
+    "request",
+    "audit",
+    "logging",
+    "axios",
+    "prisma",
+    "interceptor"
+  ],
+  "main": "./dist/cjs/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./prisma": {
+      "import": {
+        "types": "./dist/esm/prisma/index.d.ts",
+        "default": "./dist/esm/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/prisma/index.d.ts",
+        "default": "./dist/cjs/prisma/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "prisma": [
+        "./dist/cjs/prisma/index.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "schema",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.esm.json && tsc -p tsconfig.build.cjs.json && node scripts/write-dist-package-json.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:cov": "vitest run --coverage",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint \"{src,test}/**/*.ts\"",
+    "format": "prettier --write \"{src,test}/**/*.ts\"",
+    "check:package": "npm run build && publint --strict && attw --pack .",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run check:package"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^10.0.0 || ^11.0.0 || ^12.0.0",
+    "@nestjs/core": "^10.0.0 || ^11.0.0 || ^12.0.0",
+    "axios": "^1.0.0",
+    "reflect-metadata": "^0.1.13 || ^0.2.0",
+    "rxjs": "^7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "axios": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^9.39.5",
+    "@nestjs/common": "^11.2.12",
+    "@nestjs/core": "^11.2.12",
+    "@nestjs/platform-express": "^11.2.12",
+    "@nestjs/testing": "^11.2.12",
+    "@prisma/client": "^6.19.3",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.7",
+    "@types/supertest": "^6.0.3",
+    "axios": "^1.22.0",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.2",
+    "prisma": "^6.19.3",
+    "publint": "^0.3.25",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "supertest": "^7.3.2",
+    "typescript": "~5.6.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "3.2"
+  },
+  "module": "./dist/esm/index.js"
+}

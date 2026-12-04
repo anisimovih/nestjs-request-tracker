@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Example domain
+// ---------------------------------------------------------------------------
+
+model Customer {
+  id     Int     @id @default(autoincrement())
+  name   String
+  email  String  @unique
+  orders Order[]
+
+  requests IncomingRequest[]
+}
+
+model Order {
+  id         Int      @id @default(autoincrement())
+  status     String   @default("pending")
+  total      Int
+  createdAt  DateTime @default(now())
+  customer   Customer @relation(fields: [customerId], references: [id])
+  customerId Int
+
+  requests IncomingRequest[]
+}
+
+// ---------------------------------------------------------------------------
+// nestjs-request-tracker models
+// Copied from node_modules/nestjs-request-tracker/schema/request-tracker.prisma,
+// plus one many-to-many field per tracked relation (`orders`, `customers`).
+// ---------------------------------------------------------------------------
+
+model IncomingRequest {
+  id           Int      @id @default(autoincrement())
+  method       String
+  url          String
+  handler      String
+  requestBody  Json?
+  query        Json?
+  params       Json?
+  responseBody Json?
+  statusCode   Int
+  reason       String?
+  userId       Int?
+  startedAt    DateTime
+  durationMs   Int
+  metadata     Json?
+  createdAt    DateTime @default(now())
+
+  outgoingRequests OutgoingRequest[]
+  orders           Order[]
+  customers        Customer[]
+
+  @@index([createdAt])
+  @@index([statusCode])
+}
+
+model OutgoingRequest {
+  id           Int      @id @default(autoincrement())
+  target       String
+  method       String
+  url          String
+  requestBody  Json?
+  responseBody Json?
+  statusCode   Int?
+  reason       String?
+  userId       Int?
+  startedAt    DateTime
+  durationMs   Int
+  createdAt    DateTime @default(now())
+
+  incomingRequest   IncomingRequest? @relation(fields: [incomingRequestId], references: [id], onDelete: SetNull)
+  incomingRequestId Int?
+
+  @@index([incomingRequestId])
+  @@index([target, createdAt])
+}

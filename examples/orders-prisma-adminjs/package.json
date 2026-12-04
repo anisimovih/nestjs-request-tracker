@@ -1,0 +1,51 @@
+{
+  "name": "orders-prisma-adminjs-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "nestjs-request-tracker example: decorated controllers, Prisma store and AdminJS UI",
+  "scripts": {
+    "setup": "prisma db push && node --import tsx prisma/seed.ts",
+    "build": "nest build",
+    "start": "nest start",
+    "dev": "nest start --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "prisma": {
+    "schema": "prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@adminjs/express": "^6.1.1",
+    "@adminjs/nestjs": "^7.0.0",
+    "@adminjs/prisma": "^5.0.4",
+    "@nestjs/axios": "^12.0.2",
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/platform-express": "^12.6.3",
+    "@prisma/client": "6.19",
+    "adminjs": "^7.8.17",
+    "axios": "^1.22.0",
+    "express-formidable": "^1.2.0",
+    "express-session": "^1.19.0",
+    "nestjs-request-tracker": "file:../..",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.9.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.0.15",
+    "@swc/core": "^1.16.22",
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.19.0",
+    "@types/node": "^22.20.7",
+    "@types/supertest": "^7.2.1",
+    "prisma": "6.19",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "5.6",
+    "unplugin-swc": "^2.0.0",
+    "vite": "^7.3.8",
+    "vitest": "3.2"
+  }
+}

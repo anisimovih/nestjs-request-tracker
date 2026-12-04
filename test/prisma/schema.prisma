@@ -1,0 +1,54 @@
+// Schema used by the Prisma integration test. Also serves as a reference schema in the README.
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("TRACKER_TEST_DATABASE_URL")
+}
+
+model IncomingRequest {
+  id           Int      @id @default(autoincrement())
+  method       String
+  url          String
+  handler      String
+  requestBody  Json?
+  query        Json?
+  params       Json?
+  responseBody Json?
+  statusCode   Int
+  reason       String?
+  userId       Int?
+  startedAt    DateTime
+  durationMs   Int
+  metadata     Json?
+  createdAt    DateTime @default(now())
+
+  outgoingRequests OutgoingRequest[]
+  orders           Order[]
+}
+
+model OutgoingRequest {
+  id                Int      @id @default(autoincrement())
+  target            String
+  method            String
+  url               String
+  requestBody       Json?
+  responseBody      Json?
+  statusCode        Int?
+  reason            String?
+  userId            Int?
+  startedAt         DateTime
+  durationMs        Int
+  createdAt         DateTime @default(now())
+
+  incomingRequest   IncomingRequest? @relation(fields: [incomingRequestId], references: [id])
+  incomingRequestId Int?
+}
+
+model Order {
+  id       Int               @id @default(autoincrement())
+  requests IncomingRequest[]
+}
