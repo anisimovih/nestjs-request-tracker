@@ -70,7 +70,8 @@
     "lint": "eslint \"{src,test}/**/*.ts\"",
     "format": "prettier --write \"{src,test}/**/*.ts\"",
     "check:package": "npm run build && publint --strict && attw --pack .",
-    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run check:package"
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run check:package",
+    "pretypecheck": "prisma generate --schema test/prisma/schema.prisma"
   },
   "peerDependencies": {
     "@nestjs/common": "^10.0.0 || ^11.0.0 || ^12.0.0",
